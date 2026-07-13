@@ -189,3 +189,51 @@ button:hover{
     width:130px;
 
 }
+#welcomeUser{
+    color:white;
+    margin-top:5px;
+    font-size:16px;
+}
+
+.weather-card:hover{
+    transform:scale(1.02);
+    transition:.3s;
+}
+
+button{
+    transition:.3s;
+}
+
+button:hover{
+    transform:translateY(-2px);
+}
+
+input:focus{
+    box-shadow:0 0 8px rgba(0,119,204,.5);
+}
+
+@media(max-width:700px){
+
+    .search-box{
+
+        flex-direction:column;
+
+    }
+
+    .search-box button{
+
+        width:100%;
+
+    }
+
+    .details{
+
+        flex-direction:column;
+
+        gap:15px;
+
+        align-items:center;
+
+    }
+
+}

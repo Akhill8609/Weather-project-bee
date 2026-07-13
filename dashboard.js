@@ -1,6 +1,13 @@
 const logoutBtn = document.getElementById("logoutBtn");
 const searchBtn = document.getElementById("searchBtn");
 
+const loggedUser = localStorage.getItem("loggedInUser");
+
+if(loggedUser){
+    document.getElementById("welcomeUser").innerHTML =
+    "Welcome, " + loggedUser;
+}
+
 logoutBtn.addEventListener("click", function () {
     localStorage.removeItem("loggedInUser");
     window.location.href = "index.html";
