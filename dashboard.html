@@ -1,16 +1,81 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
-<meta charset="UTF-8">
-
-<title>Dashboard</title>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-</body>
+<div class="dashboard">
 
+    <div class="top-bar">
+        <h2>🌤 Weather Dashboard</h2>
+        <button id="logoutBtn">Logout</button>
+    </div>
+
+    <div class="search-box">
+
+        <input
+            type="text"
+            id="city"
+            placeholder="Enter city name">
+
+        <button id="searchBtn">
+            Search
+        </button>
+
+    </div>
+
+    <div class="weather-card">
+
+        <img
+            id="weatherIcon"
+            src="https://cdn-icons-png.flaticon.com/512/869/869869.png"
+            width="100">
+
+        <h1 id="cityName">
+            Search a City
+        </h1>
+
+        <h2 id="temperature">
+            -- °C
+        </h2>
+
+        <p id="description">
+            Weather Description
+        </p>
+
+        <div class="details">
+
+            <div>
+
+                <h3>Humidity</h3>
+
+                <p id="humidity">
+                    --
+                </p>
+
+            </div>
+
+            <div>
+
+                <h3>Wind</h3>
+
+                <p id="wind">
+                    --
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="dashboard.js"></script>
+
+</body>
 </html>
