@@ -1,5 +1,6 @@
 document.getElementById("loginBtn").addEventListener("click", function(){
 
-    alert("Login feature coming in next commit.");
+    document.getElementById("message").innerHTML =
+    "Authentication will be added in the next commit.";
 
 });

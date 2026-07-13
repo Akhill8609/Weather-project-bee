@@ -6,89 +6,73 @@
 }
 
 body{
-
-    background:linear-gradient(135deg,#00c6ff,#0072ff);
-
-    height:100vh;
-
+    background:linear-gradient(135deg,#4facfe,#00f2fe);
     display:flex;
-
     justify-content:center;
-
     align-items:center;
+    height:100vh;
+}
 
+.container{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
 }
 
 .login-box{
-
-    width:350px;
-
-    background:white;
-
-    padding:30px;
-
-    border-radius:10px;
-
-    box-shadow:0px 10px 30px rgba(0,0,0,.3);
-
+    width:380px;
+    background:rgba(255,255,255,0.95);
+    padding:40px;
+    border-radius:15px;
+    box-shadow:0 15px 35px rgba(0,0,0,.25);
 }
 
 .login-box h1{
-
     text-align:center;
+    margin-bottom:10px;
+    color:#0077cc;
+}
 
+.subtitle{
+    text-align:center;
     margin-bottom:25px;
-
+    color:#666;
 }
 
 input{
-
     width:100%;
-
-    padding:12px;
-
-    margin-bottom:15px;
-
-    border:1px solid gray;
-
-    border-radius:6px;
-
+    padding:13px;
+    margin-bottom:18px;
+    border:1px solid #ccc;
+    border-radius:8px;
     font-size:16px;
+}
 
+input:focus{
+    outline:none;
+    border-color:#0077cc;
 }
 
 button{
-
     width:100%;
-
-    padding:12px;
-
-    border:none;
-
-    background:#0072ff;
-
+    padding:13px;
+    background:#0077cc;
     color:white;
-
-    font-size:18px;
-
-    border-radius:6px;
-
+    border:none;
+    border-radius:8px;
+    font-size:17px;
     cursor:pointer;
-
+    transition:.3s;
 }
 
 button:hover{
-
-    background:#0059d4;
-
+    background:#005fa3;
 }
 
 #message{
-
     margin-top:15px;
-
-    color:red;
-
     text-align:center;
-
+    color:red;
+    font-weight:bold;
 }
