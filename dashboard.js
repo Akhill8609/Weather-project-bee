@@ -3,9 +3,11 @@ const searchBtn = document.getElementById("searchBtn");
 
 const loggedUser = localStorage.getItem("loggedInUser");
 
-if(loggedUser){
-    document.getElementById("welcomeUser").innerHTML =
-    "Welcome, " + loggedUser;
+if (loggedUser) {
+    const welcome = document.getElementById("welcomeUser");
+    if (welcome) {
+        welcome.innerHTML = "Welcome, " + loggedUser;
+    }
 }
 
 logoutBtn.addEventListener("click", function () {
@@ -15,70 +17,49 @@ logoutBtn.addEventListener("click", function () {
 
 searchBtn.addEventListener("click", getWeather);
 
+document.getElementById("city").addEventListener("keypress", function (e) {
+    if (e.key === "Enter") {
+        getWeather();
+    }
+});
+
 async function getWeather() {
 
     const city = document.getElementById("city").value.trim();
 
-    if(city==""){
-        alert("Please enter a city name.");
+    if (city === "") {
+        alert("Please enter a city.");
         return;
     }
 
-    const apiKey = "de60ae29309628b3b1af73a5c005cc54";
+    const apiKey = "8f60071230a845e4b5151509261307";
 
-    const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`;
+    const url = `https://api.weatherapi.com/v1/current.json?key=${apiKey}&q=${city}`;
 
-    try{
+    try {
 
         const response = await fetch(url);
 
         const data = await response.json();
 
-        if(data.cod != 200){
+        console.log(data);
 
-            alert("City not found.");
-
+        if (data.error) {
+            alert(data.error.message);
             return;
-
         }
 
-        document.getElementById("cityName").innerHTML =
-        data.name;
-
-        document.getElementById("temperature").innerHTML =
-        data.main.temp + " °C";
-
-        document.getElementById("description").innerHTML =
-        data.weather[0].description;
-
-        document.getElementById("humidity").innerHTML =
-        data.main.humidity + " %";
-
-        document.getElementById("wind").innerHTML =
-        data.wind.speed + " m/s";
-
-        document.getElementById("weatherIcon").src =
-        "https://openweathermap.org/img/wn/" +
-        data.weather[0].icon +
-        "@2x.png";
+        document.getElementById("cityName").innerHTML = data.location.name;
+        document.getElementById("temperature").innerHTML = data.current.temp_c + " °C";
+        document.getElementById("description").innerHTML = data.current.condition.text;
+        document.getElementById("humidity").innerHTML = data.current.humidity + " %";
+        document.getElementById("wind").innerHTML = data.current.wind_kph + " km/h";
+        document.getElementById("weatherIcon").src = "https:" + data.current.condition.icon;
 
     }
-
-    catch(error){
-
-        alert("Something went wrong.");
-
+    catch (error) {
         console.log(error);
-
+        alert("Something went wrong.");
     }
 
 }
-document.getElementById("city").addEventListener("keypress", function(e){
-
-    if(e.key==="Enter"){
-
-        getWeather();
-
-    }
-
-});
